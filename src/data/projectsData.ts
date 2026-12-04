@@ -458,7 +458,7 @@ export const projectsData: Project[] = [
       },
     ],
     galleryTitle: "Studio renders",
-    galleryNote: "Rendered in Blender from my CAD model of version 2, with the materials and the glow matched to photos of the printed version 1.",
+    galleryNote: "Rendered in Blender from my CAD model, with the materials and the glow matched to the printed lamp.",
     gallery: [
       { label: "Switched on", src: lambdaOnImg, aspect: "landscape" },
       { label: "In daylight", src: lambdaStudioDay, aspect: "portrait" },
