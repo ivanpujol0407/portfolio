@@ -79,20 +79,71 @@ export const disciplines: Discipline[] = [
 ];
 
 export interface TimelineItem {
-  date: string;
+  /** Start and end, e.g. "Sep 2024" and "now" */
+  from: string;
+  to: string;
   title: string;
   place: string;
   kind: "work" | "study";
+  note?: string;
 }
 
 export const timeline: TimelineItem[] = [
-  { date: "Sep 2024", title: "Mechanical Engineer", place: "Alfa Laval, Copenhagen", kind: "work" },
-  { date: "Sep 2024", title: "Master's thesis", place: "DTU, Copenhagen", kind: "study" },
-  { date: "Apr 2023", title: "Mechanical Design Engineer", place: "Vadecity, Barcelona", kind: "work" },
-  { date: "Sep 2022", title: "MSc Industrial Engineering", place: "UPC, Barcelona", kind: "study" },
-  { date: "Sep 2022", title: "Quality Engineer Intern", place: "SEAT, Martorell", kind: "work" },
-  { date: "Feb 2022", title: "International exchange", place: "Università di Padova, Italy", kind: "study" },
-  { date: "Sep 2018", title: "BSc Industrial Engineering", place: "UPC, Barcelona", kind: "study" },
+  {
+    from: "Sep 2024",
+    to: "now",
+    title: "Mechanical Engineer",
+    place: "Alfa Laval, Copenhagen",
+    kind: "work",
+    note: "Fresh Water Generators, Engineering & Supply. Project execution for offshore oil, gas and wind platforms: technical documentation, P&IDs, mechanical completion and factory acceptance tests.",
+  },
+  {
+    from: "Sep 2024",
+    to: "Feb 2025",
+    title: "Master's thesis",
+    place: "DTU, Copenhagen",
+    kind: "study",
+    note: "CFD and wind tunnel study of speedway motorcycle aerodynamics, with Team Denmark. Graded A and published in Scientific Reports.",
+  },
+  {
+    from: "Apr 2023",
+    to: "Jul 2024",
+    title: "Mechanical Design Engineer",
+    place: "Vadecity, Barcelona",
+    kind: "work",
+    note: "Micromobility start-up. 3D design in SolidWorks and prototyping, alongside my master's.",
+  },
+  {
+    from: "Sep 2022",
+    to: "Feb 2025",
+    title: "MSc Industrial Engineering",
+    place: "UPC, Barcelona",
+    kind: "study",
+    note: "Mechanical specialisation. Thesis written at DTU.",
+  },
+  {
+    from: "Sep 2022",
+    to: "Mar 2023",
+    title: "Quality Engineer Intern",
+    place: "SEAT, Martorell",
+    kind: "work",
+    note: "Set up a quality management system to ISO/IEC 17025.",
+  },
+  {
+    from: "Feb 2022",
+    to: "Jul 2022",
+    title: "Exchange semester",
+    place: "Università di Padova, Italy",
+    kind: "study",
+    note: "Environmental engineering modules.",
+  },
+  {
+    from: "Sep 2018",
+    to: "Jan 2023",
+    title: "BSc Industrial Engineering",
+    place: "UPC, Barcelona",
+    kind: "study",
+  },
 ];
 
 export interface Tool {
