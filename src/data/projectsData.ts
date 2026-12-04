@@ -383,14 +383,14 @@ export const projectsData: Project[] = [
     id: "lambda-lamp",
     tag: "Personal project",
     title: "Lambda Lamp",
-    subtitle: "Bohr Studios' Lambda, rebuilt from product photos and tuned with a light simulation",
+    subtitle: "An S-shaped ribbed table lamp, tuned with a light simulation",
     category: "Product design",
     tools: ["Parametric CAD", "Monte Carlo light model", "Orca Slicer", "Creality Ender-3 S1 Pro", "PETG", "PLA"],
     description:
-      "My version of the Lambda lamp by Bohr Studios: a clear ribbed shade that bends in an S around an orange diffuser. I measured it from product photos, printed a first version, and used a light simulation to fix where it glows.",
+      "A clear ribbed shade that bends in an S around an orange diffuser. I printed a first version and used a light simulation to fix where it glows.",
     image: lambdaOnImg,
     cardStyle: "photo",
-    coverPosition: "center 55%",
+    coverPosition: "center 50%",
     exploded: lambdaExplodedImg,
     explodedNote: "Rendered from my CAD model of version 2.",
     partsStyle: "photo",
@@ -458,7 +458,7 @@ export const projectsData: Project[] = [
       },
     ],
     galleryTitle: "Studio renders",
-    galleryNote: "Rendered in Blender from my CAD model of version 2, with the materials matched to the filament.",
+    galleryNote: "Rendered in Blender from my CAD model of version 2, with the materials and the glow matched to photos of the printed version 1.",
     gallery: [
       { label: "Switched on", src: lambdaOnImg, aspect: "landscape" },
       { label: "In daylight", src: lambdaStudioDay, aspect: "portrait" },
@@ -488,16 +488,16 @@ export const projectsData: Project[] = [
       notes: ["LED bulbs of 4 W at most: the diffuser is closed and traps heat."],
     },
     overview:
-      "Lambda is my version of the Lambda lamp by Bohr Studios: a clear ribbed shade that bends in an S around a coloured inner tube. The form and the name are theirs. My aim was to get as close as possible to the original with my own printer and parts from Danish shops, so I measured the lamp from Bohr's product photos, modelled it parametrically and designed the inside myself: the lampholder mount, the diffuser, the cable path and, in version 2, a bayonet base. I printed and assembled a first version, didn't like how it lit up, and used a light simulation to work out why and fix it.",
+      "Lambda is a table lamp with a clear ribbed shade that bends in an S around a coloured inner tube, inspired by the Lambda lamp from Bohr Studios. I wanted to make it with my own printer and parts from Danish shops, so I modelled the shape parametrically and designed the inside myself: the lampholder mount, the diffuser, the cable path and, in version 2, a bayonet base. I printed and assembled a first version, didn't like how it lit up, and used a light simulation to work out why and fix it.",
     objectives: [
-      "Match the original's proportions from photos alone: 220 mm tall, Ø102 mm across the ribs, 72 ribs and the S offset",
-      "Bring the glow low in the lamp, like the original, which is brightest around 75 mm from the table",
+      "Describe the form with a handful of parameters: 220 mm tall, Ø102 mm across the ribs, 72 ribs and a ±10.5 mm S offset",
+      "Light the whole height of the lamp, not just the top",
       "Hold the lampholder, diffuser and shade firmly, so the lamp feels like one object when you pick it up",
       "Change the bulb and swap the diffuser colour without tools",
       "Print every part without supports, in clear PETG that shows no infill pattern",
     ],
     methodology:
-      "Bohr gives the height (22 cm) but not the details, so I scaled their product photos to that height and measured the rest: Ø102 mm across the rib crests, 72 ribs with a 4.4 mm pitch, a sideways offset of ±10.5 mm over one and a half waves, a solid disc filling the top and a clear band at the bottom. Fitting a sine to the silhouette by least squares gave the amplitude and phase of the S.\n\nEvery horizontal section of the model is the same ribbed circle shifted sideways, which keeps the wall thickness constant along the S and reduces the whole shape to a handful of parameters. The bore is smooth so the diffuser and its top disc fit closely. Every clearance was checked for interference in CAD before printing.\n\nTo choose the bulb and its height I wrote a Monte Carlo model that traces light from the bulb through the coloured diffuser and the clear shade, calibrated against the brightness profile of Bohr's photo of the lamp switched on. It showed that a standard bulb sitting high in the lamp leaves the bottom third dark, and it estimated the output for each diffuser colour I had: from a 470 lm bulb, about 195 lm in orange, 245 in white, 80 in red and 60 in green.",
+      "The lamp is 220 mm tall and Ø102 mm across the rib crests, with 72 ribs at a 4.4 mm pitch, a sideways offset of ±10.5 mm over one and a half waves, a solid disc filling the top and a clear band at the bottom.\n\nEvery horizontal section of the model is the same ribbed circle shifted sideways, which keeps the wall thickness constant along the S and reduces the whole shape to a handful of parameters. The bore is smooth so the diffuser and its top disc fit closely. Every clearance was checked for interference in CAD before printing.\n\nTo choose the bulb and its height I wrote a Monte Carlo model that traces light from the bulb through the coloured diffuser and the clear shade. It showed that a standard bulb sitting high in the lamp leaves the bottom third dark, and it estimated the output for each diffuser colour I had: from a 470 lm bulb, about 195 lm in orange, 245 in white, 80 in red and 60 in green.",
     methodologySections: [
       {
         title: "From version 1 to version 2",
@@ -506,11 +506,9 @@ export const projectsData: Project[] = [
       },
     ],
     results:
-      "Version 1 is printed and was assembled and switched on, which is what showed the three problems above. Version 2 is designed and checked: no interference between the assembled parts, while turning the bayonet or while inserting the diffuser, and every part prints without supports. Its lampholder cup is printed and tested, and the base, shade and diffuser are next. The glow still peaks higher than in the original, at 110 mm against about 75 mm. Getting it lower needs a shorter lampholder, which I've kept as an option.",
+      "Version 1 is printed and was assembled and switched on, which is what showed the three problems above. Version 2 is designed and checked: no interference between the assembled parts, while turning the bayonet or while inserting the diffuser, and every part prints without supports. Its lampholder cup is printed and tested, and the base, shade and diffuser are next. The glow still peaks at about 110 mm, higher than I'd like. Getting it lower needs a shorter lampholder, which I've kept as an option.",
     lessons:
-      "One known dimension is enough to reverse-engineer a form from photos, if everything else is measured relative to it. Light is worth simulating before a 14-hour print: the model had already shown that a high, standard bulb leaves the bottom dark, which is exactly what version 1 did, and it pointed to the bulb rather than the shade as the fix. Clear PETG shows everything inside it, so infill, seams and loose parts matter far more than with opaque filament. And a 1-hour test print of the part that touches a bought component saves reprinting the big parts.",
-    futureWork:
-      "Print version 2 and photograph it next to version 1. Try a short, screw-mounted porcelain lampholder to bring the light down to about 90 mm, closer to the original. Print the white and red diffusers.",
+      "Light is worth simulating before a 14-hour print: the model had already shown that a high, standard bulb leaves the bottom dark, which is exactly what version 1 did, and it pointed to the bulb rather than the shade as the fix. Clear PETG shows everything inside it, so infill, seams and loose parts matter far more than with opaque filament. And a 1-hour test print of the part that touches a bought component saves reprinting the big parts.",
   },
   {
     id: "speedway-aerodynamics",
