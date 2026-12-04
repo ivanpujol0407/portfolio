@@ -35,29 +35,35 @@ const AboutSection = () => (
             that make fresh water from seawater on offshore platforms.
           </p>
           <p>
-            I came to Denmark for my master&apos;s at DTU. My thesis looked at the aerodynamics of a speedway
+            I came to Denmark to write my master&apos;s thesis at DTU. My thesis looked at the aerodynamics of a speedway
             motorcycle, in CFD and in the wind tunnel, and it ended up published in Scientific Reports. I liked
             Copenhagen too much to leave.
           </p>
-          <p>Away from work I design things for my 3D printer, mostly lamps. Two of them are in the projects above.</p>
+          <p>Away from work I design things for my 3D printer, mostly lamps. Three of them are in the projects above.</p>
         </div>
 
         <h3 className="eyebrow mt-16 text-ink-soft">Experience &amp; education</h3>
         <ol className="mt-4 border-b border-ink/15">
           {timeline.map((item, i) => (
             <motion.li
-              key={`${item.title}-${item.date}`}
+              key={`${item.title}-${item.from}`}
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.04 }}
-              className="grid grid-cols-[84px_1fr] items-baseline gap-4 border-t border-ink/15 py-4 sm:grid-cols-[110px_1fr_auto]"
+              className="grid grid-cols-[84px_1fr] gap-x-4 border-t border-ink/15 py-4 sm:grid-cols-[124px_1fr]"
             >
-              <span className="font-mono text-[12px] text-ink-soft">{item.date}</span>
-              <span className="text-[16px] font-semibold">{item.title}</span>
-              <span className="col-start-2 text-[14px] text-ink-soft sm:col-start-auto sm:text-right">
-                {item.place}
+              <span className="pt-[3px] font-mono text-[12px] leading-snug text-ink-soft">
+                {item.from} –<br />
+                {item.to}
               </span>
+              <div>
+                <div className="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
+                  <span className="text-[16px] font-semibold">{item.title}</span>
+                  <span className="text-[14px] text-ink-soft sm:text-right">{item.place}</span>
+                </div>
+                {item.note && <p className="mt-1.5 text-[14px] leading-relaxed text-ink-soft">{item.note}</p>}
+              </div>
             </motion.li>
           ))}
         </ol>

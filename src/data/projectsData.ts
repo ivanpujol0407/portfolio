@@ -1,5 +1,6 @@
 import projectMeanVelocity from "@/assets/speedway/mean-velocity.png";
 import gripperMainImg from "@/assets/gripper/main.png";
+import gripperCardImg from "@/assets/gripper/card-test.jpg";
 import gearboxMainImg from "@/assets/gearbox/hero.jpg";
 import gearboxCardImg from "@/assets/gearbox/card.jpg";
 import windTunnelImg from "@/assets/hero/wind-tunnel.jpg";
@@ -14,6 +15,16 @@ import gerroExplodedImg from "@/assets/lamps/gerro/exploded.webp";
 import gerroBodyImg from "@/assets/lamps/gerro/body.webp";
 import gerroSupportImg from "@/assets/lamps/gerro/support.webp";
 import gerroGlobeImg from "@/assets/lamps/gerro/globe.webp";
+// Lambda lamp (renders of the version 2 design)
+import lambdaOnImg from "@/assets/lamps/lambda/studio-on.jpg";
+import lambdaExplodedImg from "@/assets/lamps/lambda/exploded.webp";
+import lambdaShadeImg from "@/assets/lamps/lambda/shade.webp";
+import lambdaBaseImg from "@/assets/lamps/lambda/base.webp";
+import lambdaDiffuserImg from "@/assets/lamps/lambda/diffuser.webp";
+import lambdaCupImg from "@/assets/lamps/lambda/cup.webp";
+import lambdaStudioDay from "@/assets/lamps/lambda/studio-day.jpg";
+import lambdaStudioClose from "@/assets/lamps/lambda/studio-close.jpg";
+import lambdaStudioParts from "@/assets/lamps/lambda/studio-parts.jpg";
 // Studio renders for the galleries
 import nuvolStudioOn from "@/assets/lamps/nuvol/studio-on.jpg";
 import nuvolStudioDay from "@/assets/lamps/nuvol/studio-day.jpg";
@@ -73,6 +84,12 @@ export interface Project {
   image: string;
   /** "render" = image sits on a sand background (good for CAD renders on white) */
   cardStyle?: "photo" | "render";
+  /** Style of the big image on the project page, defaults to cardStyle */
+  heroStyle?: "photo" | "render";
+  /** Caption next to the exploded view */
+  explodedNote?: string;
+  /** "photo" when the part images are full-bleed renders with their own backdrop */
+  partsStyle?: "render" | "photo";
   /** CSS object-position for the cover image, e.g. "center 70%" */
   coverPosition?: string;
   /** Exploded-view render shown above the parts grid */
@@ -215,7 +232,7 @@ export const projectsData: Project[] = [
     overview:
       "Núvol is a table lamp made of two stacked ribbed bubbles. The shape started from a photo of a ribbed double-bubble lamp. I rebuilt it as a parametric CAD model and engineered everything needed to make it work on my own printer with parts from Danish hardware stores: how the shade attaches, how the lampholder is held, where the cable goes and which bulb to use. A first version was sized for an E14 bulb at Ø150 mm; the final one is Ø180 × 186 mm with an E27 bulb. It was printed in orange PLA on a Creality Ender-3 S1 Pro and assembled at home.",
     objectives: [
-      "Keep the shade wall to two perimeters (0.9 mm) so it glows evenly, while staying strong enough to handle",
+      "Keep the shade wall to two perimeters (0.9 mm) so it glows evenly, while staying strong enough to handle every time the bulb is changed",
       "Make the shade removable for bulb changes without tools: a quarter-turn bayonet with three lugs",
       "Hold a standard threaded E27 lampholder securely, with the cable hidden and protected against pulling",
       "Choose the bulb so the lower bubble glows at roughly the same fraction of the upper one as in the reference",
@@ -363,6 +380,139 @@ export const projectsData: Project[] = [
       "Simulating the assembly before printing paid for itself by catching a part that would have jammed. Variable layer height is the tool for closing domes without supports. And for long prints: check that the file on the SD card matches the one on the computer, because a corrupted file fails silently.",
   },
   {
+    id: "lambda-lamp",
+    tag: "Personal project",
+    title: "Lambda Lamp",
+    subtitle: "Bohr Studios' Lambda, rebuilt from product photos and tuned with a light simulation",
+    category: "Product design",
+    tools: ["Parametric CAD", "Monte Carlo light model", "Orca Slicer", "Creality Ender-3 S1 Pro", "PETG", "PLA"],
+    description:
+      "My version of the Lambda lamp by Bohr Studios: a clear ribbed shade that bends in an S around an orange diffuser. I measured it from product photos, printed a first version, and used a light simulation to fix where it glows.",
+    image: lambdaOnImg,
+    cardStyle: "photo",
+    coverPosition: "center 55%",
+    exploded: lambdaExplodedImg,
+    explodedNote: "Rendered from my CAD model of version 2.",
+    partsStyle: "photo",
+    date: "2026",
+    role: "Designer and maker",
+    printer: PRINTER,
+    specs: [
+      { label: "Size (assembled)", value: "123 × 102 × 220 mm" },
+      { label: "Shade", value: "72 ribs, S offset ±10.5 mm, 0.9 to 2.4 mm wall" },
+      { label: "Materials", value: "Clear PETG shade and base, orange PLA diffuser" },
+      { label: "Light source", value: "E27 LED G45, 360°, 3000 K, 4 W at most" },
+      { label: "Printed parts", value: "4" },
+      { label: "Print time", value: "~14 h shade + ~3 h base + ~4 h diffuser" },
+      { label: "Shade to base", value: "30° bayonet (version 2)" },
+      { label: "Light output", value: "~195 lm in orange from a 470 lm bulb (simulated)" },
+    ],
+    parts: [
+      {
+        name: "Shade",
+        image: lambdaShadeImg,
+        description:
+          "Every horizontal section is the same ribbed circle shifted sideways by x(z) = −10.5·sin(3πz/220), which draws the S over one and a half waves. The 72 ribs stand 1.5 mm proud of a smooth bore, so the wall is 0.9 mm in the valleys and 2.4 mm on the crests. The steepest overhang is 24°, so it prints without supports. A solid collar at the bottom carries the bayonet slots.",
+        specs: [
+          { label: "Size", value: "123 × 102 × 212 mm" },
+          { label: "Material", value: "Clear PETG, ~113 g" },
+          { label: "Walls / infill", value: "2 / 100%" },
+          { label: "Print time", value: "~14 h" },
+        ],
+      },
+      {
+        name: "Base",
+        image: lambdaBaseImg,
+        description:
+          "An 8 mm band with the same S and ribs, so the seam disappears once the bayonet is closed. It holds the lampholder cup in a sleeve with three crush ribs, carries the bayonet lugs and a ring that centres the diffuser, and has a lipped cable groove underneath.",
+        specs: [
+          { label: "Size", value: "105 × 102 × 20 mm" },
+          { label: "Material", value: "Clear PETG, ~86 g" },
+          { label: "Walls / infill", value: "3 / 100%" },
+          { label: "Print time", value: "~3 h" },
+        ],
+      },
+      {
+        name: "Diffuser",
+        image: lambdaDiffuserImg,
+        description:
+          "A Ø74 mm tube with a 0.9 mm wall that turns the bulb into an even glow. Its last 26 mm flare out like a trumpet, following the S with 1 mm of clearance, so the Ø94 mm top disc is lit right to its edge. It hangs inside the shade by the flare and is printed upside down.",
+        specs: [
+          { label: "Size", value: "Ø94 × 207 mm" },
+          { label: "Material", value: "Orange PLA, ~63 g" },
+          { label: "Walls / bottom layers", value: "2 / 6" },
+          { label: "Print time", value: "~4 h" },
+        ],
+      },
+      {
+        name: "Lampholder cup",
+        image: lambdaCupImg,
+        description:
+          "Holds the E27 lampholder, with a slot for its locking button so it can't turn. I sized it by printing it: at Ø36.6 mm across the crush ribs the holder didn't go in, at 37.3 it went in but couldn't be pulled out again, and at 37.9 it holds firmly and still comes out. The base sleeve was then sized from the same tests.",
+        specs: [
+          { label: "Size", value: "Ø41.6 × 44.8 mm" },
+          { label: "Material", value: "Clear PETG, ~18 g" },
+          { label: "Crush ribs", value: "3, Ø37.9 mm" },
+          { label: "Print time", value: "~1.2 h" },
+        ],
+      },
+    ],
+    galleryTitle: "Studio renders",
+    galleryNote: "Rendered in Blender from my CAD model of version 2, with the materials matched to the filament.",
+    gallery: [
+      { label: "Switched on", src: lambdaOnImg, aspect: "landscape" },
+      { label: "In daylight", src: lambdaStudioDay, aspect: "portrait" },
+      { label: "The ribs and the top disc up close", src: lambdaStudioClose, aspect: "portrait" },
+      { label: "Base with the lampholder cup, diffuser and shade", src: lambdaStudioParts, aspect: "landscape" },
+    ],
+    electrical: {
+      intro:
+        "The circuit is all bought parts from Danish shops. The printed parts position them, and nothing is glued or screwed.",
+      items: [
+        {
+          name: "E27 lampholder",
+          spec: "Smooth thermoplastic, Ø37 mm body, 67 mm long",
+          role: "Pushed into the printed cup with its button in a slot. Its mouth sits 76 mm above the table, which puts the light centre of the bulb at 110.5 mm.",
+        },
+        {
+          name: "Cable with switch and plug",
+          spec: "2 m",
+          role: "Leaves the neck of the lampholder, turns back under the cup and runs out through a groove under the base, held by small lips.",
+        },
+        {
+          name: "LED bulb, G45",
+          spec: "E27, 360° output, 3000 K",
+          role: "A small globe with light in all directions. It sits 13.6 mm from the diffuser wall, against 6 mm for a standard A60 bulb, which is what removes the hot spot.",
+        },
+      ],
+      notes: ["LED bulbs of 4 W at most: the diffuser is closed and traps heat."],
+    },
+    overview:
+      "Lambda is my version of the Lambda lamp by Bohr Studios: a clear ribbed shade that bends in an S around a coloured inner tube. The form and the name are theirs. My aim was to get as close as possible to the original with my own printer and parts from Danish shops, so I measured the lamp from Bohr's product photos, modelled it parametrically and designed the inside myself: the lampholder mount, the diffuser, the cable path and, in version 2, a bayonet base. I printed and assembled a first version, didn't like how it lit up, and used a light simulation to work out why and fix it.",
+    objectives: [
+      "Match the original's proportions from photos alone: 220 mm tall, Ø102 mm across the ribs, 72 ribs and the S offset",
+      "Bring the glow low in the lamp, like the original, which is brightest around 75 mm from the table",
+      "Hold the lampholder, diffuser and shade firmly, so the lamp feels like one object when you pick it up",
+      "Change the bulb and swap the diffuser colour without tools",
+      "Print every part without supports, in clear PETG that shows no infill pattern",
+    ],
+    methodology:
+      "Bohr gives the height (22 cm) but not the details, so I scaled their product photos to that height and measured the rest: Ø102 mm across the rib crests, 72 ribs with a 4.4 mm pitch, a sideways offset of ±10.5 mm over one and a half waves, a solid disc filling the top and a clear band at the bottom. Fitting a sine to the silhouette by least squares gave the amplitude and phase of the S.\n\nEvery horizontal section of the model is the same ribbed circle shifted sideways, which keeps the wall thickness constant along the S and reduces the whole shape to a handful of parameters. The bore is smooth so the diffuser and its top disc fit closely. Every clearance was checked for interference in CAD before printing.\n\nTo choose the bulb and its height I wrote a Monte Carlo model that traces light from the bulb through the coloured diffuser and the clear shade, calibrated against the brightness profile of Bohr's photo of the lamp switched on. It showed that a standard bulb sitting high in the lamp leaves the bottom third dark, and it estimated the output for each diffuser colour I had: from a 470 lm bulb, about 195 lm in orange, 245 in white, 80 in red and 60 in green.",
+    methodologySections: [
+      {
+        title: "From version 1 to version 2",
+        content:
+          "Version 1 was one piece of shade and base in clear PETG, a loose diffuser and a printed cup for the lampholder. Printed and assembled with a standard A60 bulb, it showed three problems:\n\n• Only the top glowed, with a hot spot: the A60 sits about 6 mm from the diffuser wall, with its light centre at about 130 mm.\n• The cup and the diffuser were loose, so the lamp felt cheap when picked up.\n• A darker ring showed under the top disc, where it overhung the narrower tube.\n\nVersion 2 answers each one:\n\n• A G45 bulb with 360° output sits 13.6 mm from the diffuser, with its light centre at 110.5 mm. At 8 cm above the table the simulation gives 53% of the peak brightness, against 24% with the A60.\n• The base is a separate part with a 30° bayonet. The shade locks onto it with the ribs aligned, the cup is held by a sleeve with three crush ribs, and the diffuser hangs from the shade and is centred by a ring on the base.\n• The diffuser flares out over its last 26 mm, so the top disc is lit from below right to its edge.\n\nTo change the bulb, you turn the shade 30° and lift it off; the diffuser comes with it. To change the colour, you turn the lamp over and the diffuser slides out of the top.",
+      },
+    ],
+    results:
+      "Version 1 is printed and was assembled and switched on, which is what showed the three problems above. Version 2 is designed and checked: no interference between the assembled parts, while turning the bayonet or while inserting the diffuser, and every part prints without supports. Its lampholder cup is printed and tested, and the base, shade and diffuser are next. The glow still peaks higher than in the original, at 110 mm against about 75 mm. Getting it lower needs a shorter lampholder, which I've kept as an option.",
+    lessons:
+      "One known dimension is enough to reverse-engineer a form from photos, if everything else is measured relative to it. Light is worth simulating before a 14-hour print: the model had already shown that a high, standard bulb leaves the bottom dark, which is exactly what version 1 did, and it pointed to the bulb rather than the shade as the fix. Clear PETG shows everything inside it, so infill, seams and loose parts matter far more than with opaque filament. And a 1-hour test print of the part that touches a bought component saves reprinting the big parts.",
+    futureWork:
+      "Print version 2 and photograph it next to version 1. Try a short, screw-mounted porcelain lampholder to bring the light down to about 90 mm, closer to the original. Print the white and red diffusers.",
+  },
+  {
     id: "speedway-aerodynamics",
     tag: "Master's thesis, DTU",
     title: "Speedway Motorcycle Aerodynamics",
@@ -374,7 +524,7 @@ export const projectsData: Project[] = [
       "First combined CFD and wind tunnel study of a speedway motorcycle, published in Scientific Reports. Validated within 1.87%, found the rider causes over half the drag, and cut total drag by 9.1% with a new front end.",
     image: projectMeanVelocity,
     cardImage: windTunnelImg,
-    date: "Thesis 2024, published 2026",
+    date: "Thesis 2024–25, published 2026",
     role: "First author, Technical University of Denmark (DTU)",
     publication: {
       journal: "Scientific Reports",
@@ -463,7 +613,9 @@ export const projectsData: Project[] = [
     description:
       "Design, finite element analysis, optimisation, and physical construction of a manual gripper made of polymethyl methacrylate (PMMA). The project combined SolidWorks CAD design with ANSYS structural simulation to validate and optimise the gripper under multiple loading scenarios.",
     image: gripperMainImg,
-    cardStyle: "render",
+    cardImage: gripperCardImg,
+    cardStyle: "photo",
+    heroStyle: "render",
     date: "2020",
     role: "Co-author, UPC – ETSEIB, Barcelona",
     overview:
@@ -525,11 +677,11 @@ export const projectsData: Project[] = [
     supplementary: [
       {
         title: "Design optimisation",
-        content: "The optimisation targeted two key performance metrics: mechanical efficiency η = R/F (ratio of gripping force to applied force) and mass efficiency ζ = η/m (efficiency per unit mass, in kg⁻¹). The initial design had d_R = 170 mm and d_F = 100 mm, giving η₀ = d_F/d_R = 100/170 = 58.8%. Two geometric modifications were applied:\n\n1) Gripping distance reduction: The gripping point was moved from d_R = 170 mm to d_R = 150 mm, maintaining a minimum clearance of 50 mm for the steel cylinder. The new efficiency becomes η₁ = 100/150 = 66.7%, an improvement of +7.9 percentage points. The overall length was reduced from 232 mm to 212 mm by trimming material beyond the new gripping point.\n\n2) Width reduction: The cross-section width was reduced from w = 30 mm to w = 10 mm. Since plane stress applies, reducing the width proportionally reduces the second moment of area I = w·t³/12, but the stress scales inversely with width (σ ∝ 1/w), so the safety factor decreases proportionally. Under vacuum loading, the optimised design's safety factor was recalculated: the stress scales by the ratio 30/10 = 3×, so σ_eq,opt = 16.48 × 3 = 49.44 MPa, giving γ_s = 110/49.44 = 2.22, still above the 1.2 requirement but with reduced margin.\n\nThe optimised design mass was confirmed in SolidWorks as m_opt = 30.03 g (down from m₀ = 98.67 g, a 69.6% reduction). The mass efficiency improved from ζ₀ = 0.588/0.09867 = 5.96 kg⁻¹ to ζ_opt = 0.667/0.03003 = 22.2 kg⁻¹, a 3.7× improvement. The destructive force dropped from 506.31 N to F_u,opt = 506.31/3 = 168.77 N due to the thinner cross-section, but this still represents 2.8× the maximum human pinch force of 60 N."
+        content: "The optimisation targeted two key performance metrics: mechanical efficiency η = R/F (ratio of gripping force to applied force) and mass efficiency ζ = η/m (efficiency per unit mass, in kg⁻¹). The initial design had d_R = 170 mm and d_F = 100 mm, giving η₀ = d_F/d_R = 100/170 = 58.8%. Two geometric modifications were applied:\n\n1) Gripping distance reduction: The gripping point was moved from d_R = 170 mm to d_R = 150 mm, maintaining a minimum clearance of 50 mm for the steel cylinder. The new efficiency becomes η₁ = 100/150 = 66.7%, an improvement of +7.9 percentage points. The overall length was reduced from 232 mm to 212 mm by trimming material beyond the new gripping point.\n\n2) Thickness reduction: The out-of-plane thickness was reduced from t = 30 mm to t = 10 mm, the thickness of the PMMA sheet. In plane stress the stress for a given force scales with 1/t, so it rises by a factor of 3. Applying the same 20.77 N vacuum force to the thinner gripper gives σ_eq,opt = 16.48 × 3 = 49.44 MPa and γ_s = 110/49.44 = 2.22, still above the 1.2 requirement. This check is conservative: the force needed to close the thinner arms also drops by a factor of 3, so the real stress at contact stays close to the original 16.48 MPa. At the 60 N pinch force the optimised safety factor is 8.44/3 = 2.81.\n\nThe optimised design mass was confirmed in SolidWorks as m_opt = 30.03 g (down from m₀ = 98.67 g, a 69.6% reduction). The mass efficiency improved from ζ₀ = 0.588/0.09867 = 5.96 kg⁻¹ to ζ_opt = 0.667/0.03003 = 22.2 kg⁻¹, a 3.7× improvement. The destructive force dropped from 506.31 N to F_u,opt = 506.31/3 = 168.77 N due to the thinner cross-section, but this still represents 2.8× the maximum human pinch force of 60 N."
       },
       {
         title: "Manufacturing and testing",
-        content: "The optimised gripper was manufactured via laser cutting from a 10 mm thick PMMA sheet at a fabrication facility in Barcelona. The SolidWorks 3D model was exported as a 2D DXF profile for direct input to the CNC laser cutting machine, which uses a CO₂ laser to vaporise the acrylic along the cutting path. The laser cutting process offered several advantages for PMMA: clean edge finish without post-processing, tight dimensional tolerances (±0.1 mm), no mechanical stress introduction (unlike milling), and the ability to cut complex curved geometries in a single pass.\n\nPhysical testing was conducted in three stages: (1) Visual inspection confirmed dimensional accuracy against the SolidWorks drawing: all critical dimensions (total length 212 mm, arm width, curve radii R26/R32) matched within the laser cutter's tolerance. (2) Functional gripping test: the gripper was used to pick up the 150 g steel cylinder, confirming secure grip under nominal loading. The cylinder did not slip, validating the friction assumptions. (3) Manual extreme loading: the gripper was squeezed with maximum hand force (estimated ~50–60 N based on the operator), and no visible deformation, cracking, or whitening (crazing) of the PMMA was observed, consistent with the FEA prediction of γ_s = 2.22 under extreme load."
+        content: "The optimised gripper was manufactured via laser cutting from a 10 mm thick PMMA sheet at a fabrication facility in Barcelona. The SolidWorks 3D model was exported as a 2D DXF profile for direct input to the CNC laser cutting machine, which uses a CO₂ laser to vaporise the acrylic along the cutting path. The laser cutting process offered several advantages for PMMA: clean edge finish without post-processing, tight dimensional tolerances (±0.1 mm), no mechanical stress introduction (unlike milling), and the ability to cut complex curved geometries in a single pass.\n\nPhysical testing was done in four steps. (1) Visual inspection against the SolidWorks drawing: the critical dimensions (total length 212 mm, arm width, curve radii R26/R32) matched within the laser cutter's tolerance. (2) Functional test: the gripper picked up the 150 g steel cylinder without it slipping. (3) Manual extreme loading: squeezed with maximum hand force (about 50 to 60 N), it showed no visible deformation, cracking or crazing, as expected from the FEA safety factor of 2.81 at 60 N for the optimised design. (4) Machine tests: the gripper was loaded in a universal testing machine (Fig. 14) and finally taken to fracture (Fig. 15)."
       }
     ],
   },
@@ -606,13 +758,13 @@ export const projectsData: Project[] = [
       {
         title: "Output shaft bearing verification",
         content:
-          "The output shaft uses two deep groove ball bearings (SKF 6210 and SKF 6209) in a fixed-free arrangement. The fixed bearing (SKF 6210) carries all axial load and is retained by a KM lock nut on the inner race and a shaft cover on the outer race. Applying force and moment equilibrium with the external 4.5 kN radial force and the gear engagement forces, the reactions at the bearings are: F\u1d63\u1d54\u1d52\u1d57D = 11.89 kN and F\u1d63\u1d54\u1d52\u1d57E = 5.98 kN radially, with the fixed bearing also carrying 4.43 kN axially. Using the SKF dynamic load rating formula C = (L\u210e \u00b7 60n / 10\u2076)\u00b9\u2044\u00b3 \u00b7 F\u1d48\u1d52\u1d50\u1d47 confirms both bearings satisfy the 10,000-hour life requirement at 1,450/4.06 = 357 rpm output speed.",
+          "The output shaft uses two deep groove ball bearings (SKF 6210 and SKF 6209) in a fixed-free arrangement. The fixed bearing (SKF 6210) carries all axial load and is retained by a KM lock nut on the inner race and a shaft cover on the outer race. Applying force and moment equilibrium with the external 4.5 kN radial force and the gear engagement forces, the reactions at the bearings are: F_r,D = 11.89 kN and F_r,E = 5.98 kN radially, with the fixed bearing also carrying 4.43 kN axially. Using the SKF dynamic load rating formula C = (L\u210e \u00b7 60n / 10\u2076)\u00b9\u2044\u00b3 \u00b7 P confirms both bearings satisfy the 10,000-hour life requirement at 1,450/4.06 = 357 rpm output speed.",
         placeholders: ["Output Shaft Force Diagram"],
       },
       {
         title: "Input shaft bearing verification",
         content:
-          "The input shaft uses two angular contact ball bearings (SKF 7208 BECBP and SKF 7203 BECBP) mounted in an X-arrangement, pre-loaded via the input shaft cover and spacer shims. Without external forces, bearing loads come solely from gear engagement. Equilibrium gives total radial reactions of F\u1d63\u1d54\u1d52\u1d57A = 4.85 kN (bearing A, SKF 7203) and F\u1d63\u1d54\u1d52\u1d57B = 5.62 kN (bearing B, SKF 7208). The axial load condition yields F\u2090A = 9.36 kN and F\u2090B = 4.93 kN. For bearing B, F\u2090B/F\u1d63B \u2264 e (1.14), so the combined load equals the radial load: 5.62 kN. For bearing A, F\u2090A/F\u1d63A > e, so the combined load is F\u1d48\u1d52\u1d50\u1d47A = X\u00b7F\u1d63A + Y\u00b7F\u2090A = 0.35\u00d74.85 + 0.57\u00d79.36 = 7.03 kN. Applying the SKF life formula, bearing A reaches only 44 hours and bearing B 3,147 hours, both far below the 10,000-hour target. These bearings are undersized for this application; significantly larger angular contact bearings would be required in production.",
+          "The input shaft uses two angular contact ball bearings (SKF 7208 BECBP and SKF 7203 BECBP) mounted in an X-arrangement, pre-loaded via the input shaft cover and spacer shims. Without external forces, bearing loads come solely from gear engagement. Equilibrium gives total radial reactions of F_r,A = 4.85 kN (bearing A, SKF 7203) and F_r,B = 5.62 kN (bearing B, SKF 7208). The axial load condition yields F_a,A = 9.36 kN and F_a,B = 4.93 kN. For bearing B, F_a,B/F_r,B \u2264 e (1.14), so the combined load equals the radial load: 5.62 kN. For bearing A, F_a,A/F_r,A > e, so the combined load is P_A = X\u00b7F_r,A + Y\u00b7F_a,A = 0.35\u00d74.85 + 0.57\u00d79.36 = 7.03 kN. Applying the SKF life formula, bearing A reaches only 44 hours and bearing B 3,147 hours, both far below the 10,000-hour target. These bearings are undersized for this application; significantly larger angular contact bearings would be required in production.",
         placeholders: [
           "Input Shaft Force Diagram",
           "SKF 7208 Dimensions",

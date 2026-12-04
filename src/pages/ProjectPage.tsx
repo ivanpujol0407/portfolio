@@ -484,7 +484,7 @@ const gripperResultsImages: Record<string, {src: string; caption: string;}> = {
   },
   "Vacuum Test Photo": {
     src: gripperVacuumTestPhoto,
-    caption: "Physical vacuum test setup. The manufactured PMMA gripper is loaded in a universal testing machine to verify the vacuum force prediction of F = 20.77 N."
+    caption: "The manufactured PMMA gripper loaded in a universal testing machine."
   },
   "Destructive Test Result Photo": {
     src: gripperDestructiveTestResult,
@@ -764,11 +764,11 @@ const SpecList = ({ specs, dense = false }: { specs: Spec[]; dense?: boolean }) 
   </dl>
 );
 
-const PartCard = ({ part, index, wide = false }: { part: ProductPart; index: number; wide?: boolean }) => (
+const PartCard = ({ part, index, wide = false, photo = false }: { part: ProductPart; index: number; wide?: boolean; photo?: boolean }) => (
   <article className={wide ? "sm:col-span-2 sm:grid sm:grid-cols-2 sm:items-start sm:gap-x-6" : "flex flex-col"}>
     <div className="relative aspect-square overflow-hidden rounded-lg bg-sand">
       {part.image ? (
-        <img src={part.image} alt={`${part.name}, render`} loading="lazy" className="h-full w-full object-contain p-4" />
+        <img src={part.image} alt={`${part.name}, render`} loading="lazy" className={`h-full w-full ${photo ? "object-cover" : "object-contain p-4"}`} />
       ) : (
         <div className="flex h-full items-center justify-center font-serif text-xl text-ink/40">Render coming soon</div>
       )}
@@ -1046,13 +1046,13 @@ const ProjectPage = () => {
               </div>
               <figcaption className="mt-3 text-[13px] leading-relaxed text-ink-soft">
                 <span className="mr-2 font-mono text-[11px] uppercase tracking-[0.08em] text-flame">Exploded view</span>
-                Rendered from the STL files that were printed.
+                {project.explodedNote ?? "Rendered from the STL files that were printed."}
               </figcaption>
             </figure>
           )}
           <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2">
             {project.parts.map((part, i, all) => (
-              <PartCard key={part.name} part={part} index={i} wide={all.length % 2 === 1 && i === all.length - 1} />
+              <PartCard key={part.name} part={part} index={i} wide={all.length % 2 === 1 && i === all.length - 1} photo={project.partsStyle === "photo"} />
             ))}
           </div>
         </>
@@ -1195,7 +1195,7 @@ const ProjectPage = () => {
             {isGripper && item.title === "Manufacturing and testing" && (
               <>
                 <Figure src={gripperManufacturing} alt="Laser cutting of PMMA gripper" caption="Laser cutting of the optimised PMMA gripper profile from a 10 mm acrylic sheet. The CO₂ laser follows the DXF contour exported from SolidWorks." figureNumber={nextFigure()} />
-                <Figure src={gripperVacuumTestPhoto} alt="Vacuum test photo" caption="Physical vacuum test setup. The manufactured PMMA gripper is loaded in a universal testing machine to verify the vacuum force prediction of F = 20.77 N." figureNumber={nextFigure()} />
+                <Figure src={gripperVacuumTestPhoto} alt="Vacuum test photo" caption="The manufactured PMMA gripper loaded in a universal testing machine." figureNumber={nextFigure()} />
                 <Figure src={gripperDestructiveTestResult} alt="Destructive test result" caption="Gripper specimens after destructive testing. The fractured gripper (right) shows brittle failure consistent with PMMA behaviour: clean fracture with no plastic deformation, confirming the Rankine failure criterion assumption." figureNumber={nextFigure()} />
               </>
             )}
@@ -1267,14 +1267,14 @@ const ProjectPage = () => {
           <div className="container mt-6 md:mt-10">
             <div
               className={`overflow-hidden rounded-lg ${
-                project.cardStyle === "render" ? "bg-sand" : "bg-ink"
+                (project.heroStyle ?? project.cardStyle) === "render" ? "bg-sand" : "bg-ink"
               } aspect-[4/3] md:aspect-[21/9]`}
             >
               {project.image ? (
                 <img
                   src={project.image}
                   alt={project.title}
-                  className={`h-full w-full ${project.cardStyle === "render" ? "object-contain p-10 mix-blend-multiply" : "object-cover"}`}
+                  className={`h-full w-full ${(project.heroStyle ?? project.cardStyle) === "render" ? "object-contain p-10 mix-blend-multiply" : "object-cover"}`}
                   style={project.coverPosition ? { objectPosition: project.coverPosition } : undefined}
                 />
               ) : (
